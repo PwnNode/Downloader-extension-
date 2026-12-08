@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video DownloadHelper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="Logo" class="brand-icon">
+        <div class="brand-text">
+          <h1>DownloadHelper</h1>
+          <span class="badge-pro">PRO</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnRefresh" class="icon-btn" title="Refresh & Deep Scan">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+          </svg>
+        </button>
+        <button id="btnClear" class="icon-btn" title="Clear list">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/>
+          </svg>
+        </button>
+        <button id="btnWelcome" class="icon-btn" title="Help & Test Playground">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Subheader with Domain and Stats -->
+    <div class="page-meta">
+      <div class="active-domain" id="activeDomain">Scanning tab...</div>
+      <div class="count-tag" id="mediaCountTag">0 media found</div>
+    </div>
+
+    <!-- Filter Tabs & Search -->
+    <div class="filter-bar">
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">All</button>
+        <button class="tab-btn" data-filter="video">Video</button>
+        <button class="tab-btn dl-tab-btn" data-filter="downloads">
+          📥 Downloads <span class="tab-badge" id="downloadBadge" style="display:none;">0</span>
+        </button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+    </div>
+
+    <!-- Global Quality & Smart Compressor Selector -->
+    <div class="compressor-bar" id="compressorBar">
+      <div class="comp-label">
+        <span class="comp-icon">⚡</span>
+        <span>Compressor:</span>
+      </div>
+      <div class="comp-pill-group">
+        <button class="comp-btn active" data-mode="super" title="Super Compressor: 60% smaller file size with crystal clear visuals">
+          🚀 Super (~60% Low Size)
+        </button>
+        <button class="comp-btn" data-mode="balanced" title="Balanced: 35% smaller file size with full HD crispness">
+          ⚡ Balanced
+        </button>
+        <button class="comp-btn" data-mode="original" title="Original: Raw uncompressed source">
+          🎯 Original
+        </button>
+      </div>
+    </div>
+
+    <!-- Media List Container -->
+    <main class="media-container" id="mediaContainer">
+      <!-- Empty State Default -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon-wrap">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="#64748b">
+            <path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-8v-2h8v2zm0-4h-8v-2h8v2zm0-4h-8V7h8v2z"/>
+          </svg>
+        </div>
+        <h3>No media detected yet</h3>
+        <p>Play a video or audio on this webpage to sniff streams automatically.</p>
+        <button id="btnOpenTest" class="secondary-btn">Open Test Playground</button>
+      </div>
+
+      <!-- Dynamic Cards Injected Here -->
+      <div class="cards-list" id="cardsList"></div>
+    </main>
+
+    <!-- Footer with Bulk Actions -->
+    <footer class="app-footer" id="appFooter">
+      <button id="btnDownloadAll" class="primary-btn bulk-btn" style="display: none;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+        </svg>
+        Download All (<span id="downloadAllCount">0</span>)
+      </button>
+    </footer>
+
+    <!-- Video Preview Modal -->
+    <div class="modal" id="previewModal">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h4 id="previewTitle">Video Preview</h4>
+          <button class="modal-close" id="btnClosePreview">&times;</button>
+        </div>
+        <div class="modal-body">
+          <video id="previewPlayer" controls autoplay playsinline></video>
+        </div>
+        <div class="modal-footer">
+          <button id="btnDownloadPreview" class="primary-btn">Download This Video</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HLS Downloader Progress Modal -->
+    <div class="modal" id="hlsModal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h4>Downloading HLS Stream</h4>
+          <button class="modal-close" id="btnAbortHls">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="hlsStatusText" class="progress-status">Initializing stream grabber...</p>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="hlsProgressBar"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="hlsSegmentsText">0 / 0 segments</span>
+            <span id="hlsPercentText">0%</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnCancelHls" class="secondary-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../lib/mux.min.js"></script>
+  <script src="../lib/chunk-db.js"></script>
+  <script src="../lib/hls-parser.js"></script>
+  <script src="../lib/video-compressor.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

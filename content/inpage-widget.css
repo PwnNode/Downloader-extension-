@@ -1,0 +1,995 @@
+/* Video DownloadHelper - In-Page Overlay & Download Bar Styles */
+
+.vdh-video-container-wrap {
+  position: relative !important;
+}
+
+/* Floating / Attached Download Bar under each video */
+.vdh-inpage-bar {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12px !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  z-index: 999999 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.vdh-bar-left {
+  display: flex;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.vdh-bar-icon {
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+.vdh-bar-title {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  max-width: 320px !important;
+  font-size: 12.5px !important;
+}
+
+.vdh-bar-badge {
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.5) !important;
+  padding: 3px 9px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  user-select: none !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+  outline: none !important;
+}
+
+.vdh-bar-badge:hover {
+  transform: translateY(-1px) scale(1.05) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6) !important;
+}
+
+.vdh-bar-badge:active {
+  transform: scale(0.95) !important;
+}
+
+/* Dynamic Quality Colors */
+.vdh-badge-1080p {
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: #38bdf8 !important;
+  border-color: rgba(56, 189, 248, 0.6) !important;
+}
+.vdh-badge-1080p:hover {
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7) !important;
+}
+
+.vdh-badge-720p {
+  background: rgba(52, 211, 153, 0.2) !important;
+  color: #34d399 !important;
+  border-color: rgba(52, 211, 153, 0.6) !important;
+}
+.vdh-badge-720p:hover {
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.7) !important;
+}
+
+.vdh-badge-480p {
+  background: rgba(251, 191, 36, 0.2) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(251, 191, 36, 0.6) !important;
+}
+.vdh-badge-480p:hover {
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.7) !important;
+}
+
+.vdh-badge-360p {
+  background: rgba(167, 139, 250, 0.2) !important;
+  color: #a78bfa !important;
+  border-color: rgba(167, 139, 250, 0.6) !important;
+}
+.vdh-badge-360p:hover {
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.7) !important;
+}
+
+.vdh-badge-arrow {
+  font-size: 12px !important;
+  display: inline-block !important;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.vdh-badge-arrow.spin-once {
+  transform: rotate(360deg) !important;
+}
+
+@keyframes vdhSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vdh-spin {
+  animation: vdhSpin 1s linear infinite !important;
+}
+
+.vdh-bar-right {
+  display: flex;
+  align-items: center !important;
+  gap: 6px !important;
+  position: relative !important;
+}
+
+.vdh-bar-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 6px 14px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4) !important;
+  user-select: none !important;
+}
+
+.vdh-bar-btn:hover {
+  background: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.5) !important;
+}
+
+.vdh-bar-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* Button Success / Queued State */
+.vdh-bar-btn.vdh-btn-queued {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.6) !important;
+  transform: scale(1.02) !important;
+}
+
+.vdh-bar-opt-btn {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid #334155 !important;
+  color: #94a3b8 !important;
+  border-radius: 6px !important;
+  padding: 6px 8px !important;
+  cursor: pointer !important;
+  font-size: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s !important;
+}
+
+.vdh-bar-opt-btn:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #64748b !important;
+}
+
+/* In-Page Mini Progress Bar */
+.vdh-bar-mini-progress {
+  width: 100% !important;
+  background: rgba(15, 23, 42, 0.8) !important;
+  border-radius: 4px !important;
+  height: 4px !important;
+  overflow: hidden !important;
+  margin-top: 4px !important;
+  display: none;
+}
+
+.vdh-bar-mini-progress.active {
+  display: block !important;
+}
+
+.vdh-mini-fill {
+  height: 100% !important;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #3b82f6) !important;
+  transition: width 0.2s ease !important;
+}
+
+/* In-Page Toast Notification */
+.vdh-toast-container {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 24px !important;
+  z-index: 1000000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  pointer-events: none !important;
+}
+
+.vdh-toast {
+  pointer-events: auto !important;
+  background: #0f172a !important;
+  border: 1px solid #10b981 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 12px rgba(16, 185, 129, 0.3) !important;
+  color: #f8fafc !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  font-size: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  display: flex;
+  align-items: center !important;
+  gap: 10px !important;
+  animation: vdhToastIn 0.25s ease-out !important;
+}
+
+@keyframes vdhToastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating Popover attached to video button */
+.vdh-popover {
+  position: absolute !important;
+  top: 100% !important;
+  right: 0 !important;
+  margin-top: 6px !important;
+  width: 340px !important;
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85) !important;
+  padding: 12px !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  color: #f8fafc !important;
+  animation: vdhFadeIn 0.15s ease-out !important;
+}
+
+@keyframes vdhFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vdh-popover-header {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between !important;
+  border-bottom: 1px solid #1e293b !important;
+  padding-bottom: 6px !important;
+}
+
+.vdh-popover-title {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #fff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 270px !important;
+}
+
+.vdh-popover-close {
+  background: transparent !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  padding: 0 4px !important;
+  line-height: 1 !important;
+}
+
+.vdh-popover-close:hover {
+  color: #fff !important;
+}
+
+/* Editable Video Name Input Box */
+.vdh-name-edit-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  background: rgba(30, 41, 59, 0.6) !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  padding: 6px 8px !important;
+}
+
+.vdh-edit-label {
+  font-size: 10px !important;
+  color: #94a3b8 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.vdh-name-input {
+  background: #0b0f19 !important;
+  border: 1px solid #475569 !important;
+  border-radius: 4px !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  padding: 6px 8px !important;
+  outline: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: inherit !important;
+}
+
+.vdh-name-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* In-Page Compressor Toolbar */
+.vdh-comp-mode-bar {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+  border-radius: 6px !important;
+  padding: 5px 8px !important;
+  gap: 6px !important;
+}
+
+.vdh-comp-label {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: #94a3b8 !important;
+  white-space: nowrap !important;
+}
+
+.vdh-comp-group {
+  display: flex !important;
+  gap: 3px !important;
+}
+
+.vdh-comp-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  color: #cbd5e1 !important;
+  padding: 3px 6px !important;
+  border-radius: 4px !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+}
+
+.vdh-comp-btn:hover {
+  background: rgba(59, 130, 246, 0.25) !important;
+  color: #fff !important;
+}
+
+.vdh-comp-btn.active {
+  background: #10b981 !important;
+  border-color: #34d399 !important;
+  color: #fff !important;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5) !important;
+}
+
+.vdh-pills-label {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  font-weight: 600 !important;
+}
+
+.vdh-pills-container {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+}
+
+.vdh-popover-pill {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #cbd5e1 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 5px 9px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.vdh-popover-pill:hover {
+  border-color: #3b82f6 !important;
+  color: #fff !important;
+  background: rgba(59, 130, 246, 0.2) !important;
+}
+
+.vdh-popover-pill.active {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.6) !important;
+}
+
+.vdh-pill-size {
+  font-size: 9px !important;
+  opacity: 0.8 !important;
+  color: #38bdf8 !important;
+}
+
+.vdh-popover-meta {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  padding: 2px 0 !important;
+}
+
+.vdh-popover-size {
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+}
+
+.vdh-popover-dl-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: flex;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  transition: background 0.2s, transform 0.1s !important;
+}
+
+.vdh-popover-dl-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* In-Page Live Progress Box */
+.vdh-popover-progress {
+  display: none;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid #3b82f6 !important;
+  border-radius: 6px !important;
+  padding: 8px 10px !important;
+}
+
+.vdh-popover-progress.active {
+  display: flex !important;
+}
+
+.vdh-progress-status-text {
+  font-size: 11px !important;
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+}
+
+.vdh-progress-bar-bg {
+  width: 100% !important;
+  height: 8px !important;
+  background: #1e293b !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+}
+
+.vdh-progress-bar-fill {
+  width: 0% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa) !important;
+  transition: width 0.15s ease-out !important;
+}
+
+.vdh-progress-meta {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 10px !important;
+  color: #94a3b8 !important;
+}
+
+/* Course / Playlist Batch Downloader Floating Modal */
+.vdh-course-batch-widget {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 999999 !important;
+  background: #0f172a !important;
+  border: 1px solid #3b82f6 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 20px rgba(59, 130, 246, 0.4) !important;
+  border-radius: 12px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column !important;
+  width: 480px !important;
+  max-width: calc(100vw - 32px) !important;
+  height: 520px !important;
+  max-height: calc(100vh - 48px) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  color: #fff !important;
+  animation: vdhSlideUp 0.25s ease-out !important;
+  overflow: hidden !important;
+}
+
+.vdh-course-batch-widget.vdh-hidden,
+.vdh-batch-minimized-pill.vdh-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes vdhSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.vdh-batch-header {
+  display: flex;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 14px !important;
+  background: #1e293b !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+.vdh-batch-badge {
+  background: #2563eb !important;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  text-transform: uppercase !important;
+}
+
+.vdh-batch-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+}
+
+/* Tabs Bar */
+.vdh-batch-tabs {
+  display: flex !important;
+  background: #090d16 !important;
+  border-bottom: 1px solid #1e293b !important;
+  padding: 4px 8px !important;
+  gap: 6px !important;
+}
+
+.vdh-batch-tab-btn {
+  background: transparent !important;
+  color: #94a3b8 !important;
+  border: none !important;
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.vdh-batch-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #fff !important;
+}
+
+.vdh-batch-tab-btn.active {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+
+.vdh-batch-tab-badge {
+  background: rgba(0, 0, 0, 0.35) !important;
+  color: #38bdf8 !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+.vdh-batch-tab-btn.active .vdh-batch-tab-badge {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+
+/* Tab Panels */
+.vdh-batch-content-wrap {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+/* Course Video Row */
+.vdh-course-item-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  gap: 8px !important;
+  transition: all 0.15s !important;
+}
+
+.vdh-course-item-row:hover {
+  border-color: #3b82f6 !important;
+  background: #283548 !important;
+}
+
+.vdh-item-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.vdh-item-num-badge {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.vdh-item-thumb {
+  width: 44px !important;
+  height: 28px !important;
+  border-radius: 4px !important;
+  object-fit: cover !important;
+  background: #334155 !important;
+  flex-shrink: 0 !important;
+}
+
+.vdh-item-info {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+.vdh-item-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.vdh-item-meta {
+  font-size: 10px !important;
+  color: #94a3b8 !important;
+  display: flex !important;
+  gap: 6px !important;
+  margin-top: 2px !important;
+}
+
+.vdh-item-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.vdh-item-q-badge {
+  background: rgba(251, 191, 36, 0.2) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(251, 191, 36, 0.5) !important;
+  border-radius: 5px !important;
+  padding: 3px 6px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.vdh-item-dl-btn {
+  background: #2563eb !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 4px 9px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.vdh-item-dl-btn:hover {
+  background: #1d4ed8 !important;
+  transform: translateY(-1px) !important;
+}
+
+.vdh-item-dl-btn.queued {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+  cursor: default !important;
+}
+
+/* Queue Card inside In-page Modal */
+.vdh-inpage-task-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.vdh-inpage-task-card.active-dl {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.25) !important;
+}
+
+.vdh-inpage-task-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.vdh-inpage-task-title {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  flex: 1 !important;
+}
+
+.vdh-inpage-task-prog-bg {
+  width: 100% !important;
+  height: 5px !important;
+  background: #334155 !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+}
+
+.vdh-inpage-task-prog-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, #2563eb, #38bdf8) !important;
+  transition: width 0.2s !important;
+}
+
+.vdh-inpage-task-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  font-size: 10px !important;
+  color: #94a3b8 !important;
+}
+
+.vdh-inpage-task-btns {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  margin-top: 2px !important;
+}
+
+.vdh-inpage-action-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 4px !important;
+  padding: 2px 7px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.vdh-inpage-action-btn:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+}
+
+/* Footer & Controls */
+.vdh-batch-footer {
+  padding: 10px 14px !important;
+  background: #1e293b !important;
+  border-top: 1px solid #334155 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.vdh-batch-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+  transition: all 0.2s ease !important;
+}
+
+.vdh-batch-btn:hover {
+  background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+  transform: translateY(-1px) !important;
+}
+
+.vdh-batch-toggle-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #94a3b8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px !important;
+  padding: 3px 8px !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.vdh-batch-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+.vdh-batch-close-btn {
+  background: transparent !important;
+  color: #94a3b8 !important;
+  border: none !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  padding: 0 4px !important;
+  transition: color 0.2s !important;
+}
+
+.vdh-batch-close-btn:hover {
+  color: #ef4444 !important;
+}
+
+.vdh-batch-minimized-pill {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 999998 !important;
+  background: #0f172a !important;
+  border: 1px solid #3b82f6 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 10px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  animation: vdhSlideUp 0.2s ease-out !important;
+  user-select: none !important;
+}
+
+.vdh-batch-minimized-pill:hover {
+  background: #1e293b !important;
+  border-color: #60a5fa !important;
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5) !important;
+}
+
+.vdh-batch-status {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  line-height: 1.4 !important;
+}
+
+/* Status Badges & Meta Pills (Matches popup download cards) */
+.status-badge {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+  display: inline-block !important;
+}
+
+.status-badge.queued {
+  background: rgba(148, 163, 184, 0.2) !important;
+  color: #94a3b8 !important;
+  border: 1px solid rgba(148, 163, 184, 0.4) !important;
+}
+
+.status-badge.downloading {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+}
+
+.status-badge.paused {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+
+.status-badge.completed {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+}
+
+.status-badge.error {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+
+.meta-pill {
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  display: inline-block !important;
+}
+
+.meta-pill.highlight {
+  background: rgba(14, 165, 233, 0.2) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(14, 165, 233, 0.35) !important;
+  font-weight: 600 !important;
+}

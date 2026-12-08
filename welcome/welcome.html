@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Video DownloadHelper</title>
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="icon" type="image/png" href="../icons/icon32.png">
+</head>
+<body class="dark-theme">
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="../icons/icon48.png" alt="Logo" class="nav-logo">
+        <span class="brand-title">Video DownloadHelper</span>
+        <span class="brand-badge">v3.0</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#test-arena" class="highlight-link">Test Playground</a>
+        <a href="#features">Features</a>
+        <a href="#settings">Settings</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="extStatusText">Extension Active & Monitoring</span>
+      </div>
+      <h1 class="hero-title">Welcome to <span class="gradient-text">Video DownloadHelper</span></h1>
+      <p class="hero-subtitle">
+        The ultimate media sniffer and stream downloader for your browser. Detect, preview, and download videos, audio, and HLS streams from across the web.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#test-arena" class="cta-btn primary-cta">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          Try Test Playground Now
+        </a>
+        <a href="#how-it-works" class="cta-btn secondary-cta">Quick Start Guide</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start 4-Step Guide -->
+  <section id="how-it-works" class="guide-section">
+    <div class="container">
+      <h2 class="section-title">How It Works in 4 Easy Steps</h2>
+      <p class="section-subtitle">Get started in seconds with automatic stream detection</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="#3b82f6">
+              <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
+            </svg>
+          </div>
+          <h3>Pin the Extension</h3>
+          <p>Click the puzzle icon in Chrome toolbar and pin <strong>Video DownloadHelper</strong> for instant 1-click access.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="#f59e0b">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+            </svg>
+          </div>
+          <h3>Browse & Play Media</h3>
+          <p>Visit any web page with video or audio. Start playing the media so the network stream buffers.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="#ef4444">
+              <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+            </svg>
+          </div>
+          <h3>Watch Badge Light Up</h3>
+          <p>The toolbar icon will show a blue badge with the count of media files and streams detected on that page.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="#10b981">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+            </svg>
+          </div>
+          <h3>Click & Download</h3>
+          <p>Click the extension icon to see all detected qualities (1080p, 720p, MP3) and download directly to your device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Test Playground Section -->
+  <section id="test-arena" class="test-section">
+    <div class="container">
+      <div class="test-header">
+        <span class="badge-pill">Live Testing Ground</span>
+        <h2 class="section-title">Test the Extension Right Here</h2>
+        <p class="section-subtitle">
+          Hit play on any of the test media players below. You will see the Video DownloadHelper icon light up immediately!
+        </p>
+      </div>
+
+      <div class="test-grid">
+        <!-- Test 1: MP4 1080p -->
+        <div class="test-card">
+          <div class="test-card-header">
+            <span class="tag mp4-tag">MP4 1080p</span>
+            <h4>Big Buck Bunny</h4>
+          </div>
+          <div class="video-wrapper">
+            <video id="testVideo1" title="Big Buck Bunny" controls preload="metadata" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg">
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="test-card-footer">
+            <span>Direct progressive MP4 file</span>
+            <button class="test-play-btn" data-target="testVideo1">Play Video</button>
+          </div>
+        </div>
+
+        <!-- Test 2: WebM 720p -->
+        <div class="test-card">
+          <div class="test-card-header">
+            <span class="tag webm-tag">WebM 720p</span>
+            <h4>Elephants Dream</h4>
+          </div>
+          <div class="video-wrapper">
+            <video id="testVideo2" title="Elephants Dream" controls preload="metadata" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg">
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="test-card-footer">
+            <span>High-definition WebM stream</span>
+            <button class="test-play-btn" data-target="testVideo2">Play Video</button>
+          </div>
+        </div>
+
+        <!-- Test 3: HLS Stream -->
+        <div class="test-card">
+          <div class="test-card-header">
+            <span class="tag hls-tag">HLS M3U8</span>
+            <h4>Tears of Steel (Adaptive Stream)</h4>
+          </div>
+          <div class="video-wrapper">
+            <video id="testVideo3" title="Tears of Steel" controls preload="metadata" poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg">
+              <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" type="application/x-mpegURL">
+            </video>
+          </div>
+          <div class="test-card-footer">
+            <span>Multi-bitrate HLS playlist</span>
+            <button class="test-play-btn" data-target="testVideo3">Play Video</button>
+          </div>
+        </div>
+
+        <!-- Test 4: MP3 Audio -->
+        <div class="test-card">
+          <div class="test-card-header">
+            <span class="tag audio-tag">MP3 Audio</span>
+            <h4>Creative Sound Track</h4>
+          </div>
+          <div class="audio-wrapper">
+            <div class="audio-disc">
+              <svg viewBox="0 0 24 24" width="40" height="40" fill="#10b981">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+              </svg>
+            </div>
+            <audio id="testAudio" controls preload="none">
+              <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+          <div class="test-card-footer">
+            <span>High quality audio stream</span>
+            <button class="test-play-btn" data-target="testAudio">Play Audio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <h2 class="section-title">Why Video DownloadHelper?</h2>
+      <p class="section-subtitle">Engineered for speed, compatibility, and simplicity</p>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="f-icon">🚀</div>
+          <h3>Super Video Compressor</h3>
+          <p>Advanced high-efficiency quantization engine: reduces file sizes by up to 60% across all resolutions (1080p, 720p, 480p, 360p, 240p) while preserving crystal-clear visuals and smooth 100% seeking.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon">⚡</div>
+          <h3>100% In-Browser</h3>
+          <p>No separate native desktop companion app or software required. All streaming, parsing, and downloads happen natively inside Chrome & Edge.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon">📡</div>
+          <h3>HLS & Stream Merger</h3>
+          <p>Built-in segment fetcher and merger that captures multi-part `.m3u8` and `.ts` streams and bundles them into single seamless files.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon">🏷️</div>
+          <h3>Smart Filenames</h3>
+          <p>Automatically derives clean, meaningful titles from webpage headers, metadata tags, and URL paths instead of cryptic hash strings.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon">👁️</div>
+          <h3>Built-in Video Preview</h3>
+          <p>Preview videos directly within the extension popup before initiating the download to verify quality and audio.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon">🔒</div>
+          <h3>100% Private & Local</h3>
+          <p>No telemetry, no tracking, no server-side logging. Your browsing data and media links never leave your local computer.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="f-icon">🚀</div>
+          <h3>One-Click Batch Downloads</h3>
+          <p>Download multiple video and audio streams at once with our automated concurrency downloader queue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preferences & Settings -->
+  <section id="settings" class="settings-section">
+    <div class="container settings-container">
+      <h2 class="section-title">Preferences & Settings</h2>
+      <p class="section-subtitle">Customize how the extension sniffs and handles downloads</p>
+
+      <div class="settings-card">
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prefFolder">Default Download Folder</label>
+            <span class="setting-desc">Subfolder inside your browser's Downloads directory</span>
+          </div>
+          <input type="text" id="prefFolder" class="setting-input" value="VideoDownloads">
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prefMinSize">Minimum File Size Filter</label>
+            <span class="setting-desc">Ignore media smaller than this to avoid tracking pixels or audio UI sounds</span>
+          </div>
+          <select id="prefMinSize" class="setting-select">
+            <option value="0">Show everything (0 KB)</option>
+            <option value="50" selected>Ignore &lt; 50 KB (Recommended)</option>
+            <option value="200">Ignore &lt; 200 KB</option>
+            <option value="1024">Ignore &lt; 1 MB</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-info">
+            <label for="prefHlsQuality">Preferred HLS Quality</label>
+            <span class="setting-desc">Quality variant picked when downloading adaptive HLS streams</span>
+          </div>
+          <select id="prefHlsQuality" class="setting-select">
+            <option value="highest" selected>Highest Available (1080p/720p)</option>
+            <option value="medium">Balanced / 720p</option>
+            <option value="lowest">Lowest / Data Saver</option>
+          </select>
+        </div>
+
+        <div class="setting-actions">
+          <button id="btnSaveSettings" class="primary-cta">Save Preferences</button>
+          <span id="saveStatus" class="save-status">Saved!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="faq-section">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        <details class="faq-item">
+          <summary>How do I know if Video DownloadHelper found videos on a site?</summary>
+          <p>Whenever you are on a webpage that streams video or music, look at the extension icon in your browser toolbar. A colorful badge with the count (e.g. "2") will appear as soon as the media requests are detected.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What should I do if the extension icon doesn't show any videos?</summary>
+          <p>Some modern video players don't start requesting video data until you actually click play. Click play on the video player and let it buffer for 1-2 seconds, or click the "Refresh & Deep Scan" button in the extension popup.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I download HLS (.m3u8) streams?</summary>
+          <p>Yes! Video DownloadHelper includes a built-in HLS stream fetcher and merger that downloads segments in parallel and saves them as a unified video file onto your device without needing native external tools.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does this extension collect any personal data?</summary>
+          <p>No. Video DownloadHelper operates completely offline and locally in your browser. No URLs, browsing history, or personal identifiers are sent to any remote servers.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="../icons/icon32.png" alt="Logo" width="24" height="24">
+        <span>Video DownloadHelper</span>
+      </div>
+      <p class="footer-copy">© 2026 Video DownloadHelper. Built for high performance and privacy.</p>
+    </div>
+  </footer>
+
+  <script src="welcome.js"></script>
+</body>
+</html>
